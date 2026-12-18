@@ -22,11 +22,11 @@ var mongoClient = module.exports = {
   client : mongodb.MongoClient,
   db : null,
   connect : function(sucess, error){
-    mongoClient.client.connect(process.env.MONGO_STATS, function(err, db){
+    mongoClient.client.connect(process.env.MONGO_STATS, { useNewUrlParser: true, useUnifiedTopology: true }, function(err, client){
       if (err)
         error(err);
       else{
-        mongoClient.db = db; // keep connection
+        mongoClient.db = client.db(); // keep connection (db from connection string)
         sucess();
       }
     });
